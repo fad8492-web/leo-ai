@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LEO AI">
+<link rel="manifest" href="manifest.json">
+<title>LEO AI v2.0</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a31;--panel2:#1b2850;--line:#405b91;--blue:#087dff;--pink:#ff62c8;--purple:#b44bff;--text:#f8f7ff;--muted:#b8c5df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#26346e 0%,transparent 35%),radial-gradient(ellipse at 90% 18%,#49245f 0%,transparent 30%),radial-gradient(ellipse at 50% -12%,#173c65 0%,#0a1223 42%,var(--bg) 78%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 2px 12px;border-bottom:1px solid #203651}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#123f68,#10182c);border:1px solid #3b9bd4;display:grid;place-items:center;color:#69d2ff;font-size:25px;box-shadow:0 0 20px #22aaff55}.brand h1{font-size:20px;letter-spacing:1.5px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:2px}
+.status{font-size:10px;color:#8ce6bd;border:1px solid #285d4b;background:#10271f;padding:7px 9px;border-radius:30px}
+main{flex:1;padding:13px 0 12px}.hero{display:grid;grid-template-columns: minmax(0,1fr) minmax(120px,42%);gap:8px;align-items:center;padding:8px 4px 15px}
+.heroText h2{font-size:25px;margin:0 0 7px}.heroText p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.avatar{min-height:145px;border-radius:24px;border:1px solid #316b9c;background:radial-gradient(circle at 50% 35%,#264d7d,#111d35 60%,#0b1221);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 30px #087dff55,0 0 22px #b44bff22}
+.avatar .face{width:100%;height:100%;object-fit:cover;animation:leoFloat 4s ease-in-out infinite;filter:drop-shadow(0 7px 12px #0009)}@keyframes leoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.015)}}.avatar:after{content:"LEO";position:absolute;bottom:8px;right:10px;font-size:10px;letter-spacing:3px;color:#74d7ff}
+.welcome{color:#83d8ff;font-size:11px;margin-top:8px}
+.sectionTitle{font-size:11px;letter-spacing:1.5px;color:#91a8c5;margin:18px 2px 9px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1b2b50,#11172e);padding:12px 7px;min-height:82px;box-shadow:inset 0 1px 0 #ffffff12,0 0 14px #087dff18;color:var(--text);text-align:center;font-size:11px;cursor:pointer}.tile b{display:block;font-size:22px;margin-bottom:6px;color:var(--blue)}.tile.pink b{color:var(--pink)}
+.infoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.info{border:1px solid #294365;background:linear-gradient(135deg,#14284a,#211a3c);border-radius:15px;box-shadow:0 0 14px #b44bff18;padding:11px;font-size:11px;color:#dceaff}.info strong{display:block;font-size:12px;margin-bottom:4px}.chat{display:flex;gap:7px;align-items:center;background:#0b1424;border:1px solid #3287bd;border-radius:22px;padding:7px;margin-top:16px;box-shadow:0 0 18px #168cff22}.chat input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;font-size:14px;padding:10px}.chat button,.primary{border:0;border-radius:15px;background:linear-gradient(120deg,#087dff,#b44bff 58%,#ff62c8);color:#061321;font-weight:700;padding:11px 14px}.chat .mic{border-radius:50%;width:43px;height:43px;font-size:18px;padding:0}
+.note{font-size:10px;color:#8398b4;text-align:center;line-height:1.5;margin:9px 3px}.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 0 calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#070b16 22%)}.nav button{border:1px solid transparent;background:transparent;color:#91a6c0;border-radius:13px;padding:8px 2px;font-size:10px}.nav button.active{background:linear-gradient(135deg,#123d70,#42245f);border-color:#5c8fff;color:#a9e5ff;box-shadow:0 0 16px #087dff44}.nav button span{display:block;font-size:19px;margin-bottom:3px}
+.panel{background:#101a2b;border:1px solid #294568;border-radius:18px;padding:15px;margin:10px 0}.panel h3{margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.row{display:flex;gap:8px;align-items:center}.row input,.panel input,.panel select{flex:1;min-width:0;background:#091322;border:1px solid #294568;color:#fff;border-radius:12px;padding:12px;font-size:14px}.msglist{display:flex;flex-direction:column;gap:8px;margin:12px 0}.msg{max-width:90%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.5;white-space:pre-wrap}.bot{background:#15243a;border:1px solid #2b496d;align-self:flex-start}.user{background:#123c5b;border:1px solid #287eae;align-self:flex-end}
+
+.qibla-wrap{display:flex;justify-content:center;padding:12px 0 15px}.qibla-dial{width:224px;height:224px;border-radius:50%;position:relative;border:2px solid #4e9fff;background:radial-gradient(circle,#1c3561 0%,#111b36 62%,#090f20 100%);box-shadow:0 0 24px #087dff55,inset 0 0 25px #b44bff22}.qibla-dial:before{content:"";position:absolute;inset:12px;border:1px dashed #6daeff77;border-radius:50%}.q-label{position:absolute;color:#cce8ff;font-size:12px;font-weight:800}.q-n{top:8px;left:50%;transform:translateX(-50%)}.q-e{right:10px;top:50%;transform:translateY(-50%)}.q-s{bottom:8px;left:50%;transform:translateX(-50%)}.q-w{left:10px;top:50%;transform:translateY(-50%)}.qibla-needle{position:absolute;inset:28px;border-radius:50%;transform:rotate(0deg);transition:transform .18s linear}.q-arrow{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:76px solid #ff62c8;filter:drop-shadow(0 0 8px #ff62c8)}.q-arrow:after{content:"";position:absolute;left:-7px;top:76px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:35px solid #48baff}.q-center{position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;background:#e9f7ff;border:3px solid #087dff;transform:translate(-50%,-50%);box-shadow:0 0 12px #48baff}.q-kaaba{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;color:#fff;background:#111a31;border:1px solid #6dbaff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.qibla-readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.qibla-readout>div{background:#0b1830;border:1px solid #294d79;border-radius:12px;padding:10px}.qibla-readout small{display:block;font-size:9px;color:#9bb7d8;letter-spacing:1px}.qibla-readout strong{display:block;color:#78d5ff;font-size:17px;margin-top:4px}
+.hidden{display:none!important}.tag{display:inline-block;border:1px solid #30628a;color:#8bdcff;border-radius:30px;padding:5px 9px;font-size:10px;margin:3px}.carScreen{background:#050b15;border:1px solid #2c79a8;border-radius:20px;padding:15px;text-align:center}.carScreen .big{font-size:42px;color:#60ceff}.carScreen h2{font-size:22px}.carActions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.carActions button{background:linear-gradient(145deg,#142b4b,#172044);color:#eaf6ff;border:1px solid #397bb0;border-radius:16px;padding:14px;font-size:12px;font-weight:700;min-height:58px;touch-action:manipulation}.carScreen .panel{border:1px solid #294d79;border-radius:16px;padding:12px}.carScreen input{background:#0b1830;color:#fff;border:1px solid #35628d;border-radius:12px;padding:13px;font-size:16px}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.grid{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr 210px}.avatar{min-height:190px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div><div><h1>LEO AI <small style="display:inline;color:#65caff">v2.0</small><small>ULTIMATE AI COMPANION</small></h1></div></div><div class="status">● PROTOTYPE</div></header>
+<main>
+<section id="home">
+<div class="hero"><div class="heroText"><h2>Hai! Saya LEO 💙</h2><p>Teman AI peribadi anda. Saya sedia membantu, berbual dan meneroka dunia bersama anda.</p><div class="welcome">✦ Mod personaliti: Gabungan automatik + manual</div></div><div class="avatar" aria-label="Watak LEO"><img class="face" src="leo-character.png" alt="Watak 3D LEO sedang melambai"></div></div>
+<div class="sectionTitle">Pintasan LEO</div>
+<div class="grid">
+<button class="tile" onclick="openTab('chat')"><b>💬</b>Chat AI</button>
+<button class="tile" onclick="openTab('vision')"><b>📷</b>AI Vision</button>
+<button class="tile pink" onclick="openTab('translate')"><b>🌐</b>Terjemah</button>
+<button class="tile" onclick="openTab('secretary')"><b>📅</b>Jadual</button>
+<button class="tile" onclick="openTab('docs')"><b>📄</b>Dokumen</button>
+<button class="tile" onclick="openTab('car')"><b>🚘</b>Car Mode</button>
+<button class="tile" onclick="openTab('music')"><b>🎵</b>LEO Music</button>
+<button class="tile" onclick="openTab('smart')"><b>🏠</b>Smart Home</button>
+<button class="tile pink" onclick="openTab('settings')"><b>⚙️</b>Tetapan</button>
+</div>
+<div class="sectionTitle">Ibadah & lokasi</div>
+<div class="panel" style="background:linear-gradient(135deg,#142b4b,#251b43);border-color:#4777b7;box-shadow:0 0 20px #087dff22">
+ <div class="row" style="justify-content:space-between"><strong>☾ WAKTU SOLAT</strong><span class="tag">JAKIM · Malaysia</span></div>
+ <div class="row" style="justify-content:space-between;margin-top:8px"><div><div id="prayerLocation" style="font-size:18px;font-weight:700">Pilih lokasi</div><div class="muted" id="prayerDate">Tarikh akan dipaparkan</div></div><button class="primary" onclick="getPrayerLocation()">📍 Lokasi</button></div>
+ <div style="margin:13px 0;padding:14px;border-radius:15px;background:#0b1830;text-align:center;border:1px solid #3b5d91"><div class="muted">SOLAT SETERUSNYA</div><div id="nextPrayer" style="font-size:25px;font-weight:800;margin:4px">Menunggu jadual</div><div id="nextCountdown" style="font-size:13px;color:#70d4ff">Jadual rasmi belum disambungkan</div></div>
+ <div class="infoGrid" style="margin-top:0"><div class="info"><strong>Subuh</strong><span id="pSubuh">--:--</span></div><div class="info"><strong>Zohor</strong><span id="pZohor">--:--</span></div><div class="info"><strong>Asar</strong><span id="pAsar">--:--</span></div><div class="info"><strong>Maghrib</strong><span id="pMaghrib">--:--</span></div><div class="info"><strong>Isyak</strong><span id="pIsyak">--:--</span></div><div class="info"><strong>Syuruk</strong><span id="pSyuruk">--:--</span></div></div>
+ <p class="note">Paparan jadual dan kiraan detik akan diaktifkan selepas sambungan sumber rasmi JAKIM/e-Solat.</p>
+</div>
+<div class="panel"><div class="row" style="justify-content:space-between"><strong>🧭 ARAH KIBLAT</strong><span class="tag">GPS + KOMPAS</span></div>
+ <p class="muted">Pusing telefon perlahan-lahan. Penunjuk akan bergerak mengikut arah kiblat apabila sensor kompas disokong.</p>
+ <div class="qibla-wrap"><div class="qibla-dial"><span class="q-label q-n">U</span><span class="q-label q-e">T</span><span class="q-label q-s">S</span><span class="q-label q-w">B</span><div class="q-ticks"></div><div id="qiblaNeedle" class="qibla-needle"><div class="q-arrow"></div><div class="q-center"></div></div><div class="q-kaaba">⌖</div></div></div>
+ <div class="qibla-readout"><div><small>BEARING KIBLAT</small><strong id="qiblaDegrees">---.-°</strong></div><div><small>ARAH TELEFON</small><strong id="qiblaHeading">Belum aktif</strong></div></div>
+ <button class="primary" onclick="getQibla()">Aktifkan GPS & kompas</button><p id="qiblaHomeStatus" class="muted">Tekan butang untuk mendapatkan lokasi dan mengaktifkan sensor kompas.</p></div>
+<div class="infoGrid"><div class="info"><strong>☀️ Live Information</strong>Cuaca, berita dan maklumat semasa akan disambungkan.</div><div class="info"><strong>🔔 Peringatan Solat</strong>Notifikasi akan memerlukan kebenaran dan sokongan sistem.</div></div>
+<div class="chat"><input id="homeInput" placeholder="Tulis atau bercakap dengan LEO..."><button onclick="sendHome()">➤</button><button class="mic" onclick="voiceInput('homeInput')" title="Input suara">🎙</button></div>
+<p class="note">Prototaip antaramuka v2.0. Sambungan AI, berita langsung, suara dan integrasi peranti memerlukan perkhidmatan/API serta konfigurasi lanjut.</p>
+</section>
+
+<section id="chat" class="hidden"><div class="sectionTitle">Perbualan LEO</div><div class="panel"><h3>💙 Hai, saya LEO!</h3><p class="muted">Mod bahasa: automatik + pilihan manual. Prototaip ini belum disambungkan kepada model AI sebenar.</p><label class="muted">Bahasa pilihan</label><select id="language"><option>Auto detect</option><option>Bahasa Melayu</option><option>English</option><option>Bahasa Indonesia</option><option>中文</option><option>日本語</option><option>한국어</option><option>العربية</option><option>Español</option><option>Français</option></select><div id="messages" class="msglist"><div class="msg bot">Hai! Saya LEO. Hantar mesej untuk menguji paparan chat v2.0.</div></div><div class="row"><input id="chatInput" placeholder="Tanya LEO..."><button class="primary" onclick="sendChat()">➤</button><button class="primary" onclick="voiceInput('chatInput')">🎙</button></div></div></section>
+
+<section id="vision" class="hidden"><div class="sectionTitle">LEO AI Vision</div><div class="panel"><h3>📷 Kenal pasti melalui kamera</h3><p class="muted">Pilih gambar untuk pratonton. Analisis pintar memerlukan sambungan model vision.</p><input type="file" accept="image/*" capture="environment" id="visionFile" onchange="previewImage(event)"><img id="preview" class="hidden" style="width:100%;border-radius:14px;margin-top:12px"><p id="visionNote" class="muted">Belum ada imej dipilih.</p></div></section>
+
+<section id="translate" class="hidden"><div class="sectionTitle">Terjemahan pelbagai bahasa</div><div class="panel"><h3>🌍 LEO Live Translation</h3><p class="muted">Antaramuka terjemahan. Terjemahan langsung suara akan memerlukan enjin pengecaman dan pertuturan.</p><div class="row"><select id="fromLang"><option>Bahasa Melayu</option><option>English</option><option>Bahasa Indonesia</option><option>Mandarin</option><option>日本語</option><option>한국어</option></select><span>⇄</span><select id="toLang"><option>English</option><option>Bahasa Melayu</option><option>Bahasa Indonesia</option><option>Mandarin</option><option>日本語</option><option>한국어</option></select></div><textarea id="translateText" rows="4" style="width:100%;margin-top:12px;background:#091322;color:white;border:1px solid #294568;border-radius:12px;padding:12px" placeholder="Masukkan teks untuk diterjemahkan..."></textarea><p class="muted">Terjemahan sebenar belum aktif dalam prototaip ini.</p></div></section>
+
+<section id="secretary" class="hidden"><div class="sectionTitle">LEO Personal Secretary</div><div class="panel"><h3>📅 Jadual & peringatan</h3><input id="taskText" placeholder="Contoh: Mesyuarat projek"><input id="taskDate" type="datetime-local" style="margin-top:9px"><button class="primary" style="margin-top:9px;width:100%" onclick="addTask()">Tambah tugasan</button><div id="tasks" class="muted" style="margin-top:12px">Belum ada tugasan disimpan.</div></div></section>
+
+<section id="docs" class="hidden"><div class="sectionTitle">LEO Document Assistant</div><div class="panel"><h3>📄 Pembantu dokumen</h3><p class="muted">Pilih PDF atau imej dokumen untuk disediakan bagi aliran analisis seterusnya.</p><input type="file" accept=".pdf,image/*,.txt,.doc,.docx" id="docFile" onchange="document.getElementById('docStatus').textContent='Fail dipilih: '+this.files[0].name"><p id="docStatus" class="muted">Belum ada fail dipilih.</p></div></section>
+
+<section id="car" class="hidden">
+<div class="sectionTitle">LEO Car Mode · Toyota Yaris 2026</div>
+<div class="carScreen">
+ <div class="row" style="justify-content:space-between;align-items:center"><span class="tag">● DRIVE COMPANION</span><span class="tag">iPhone · Bluetooth</span></div>
+ <div class="big" style="font-size:48px;margin-top:10px">🚘</div>
+ <h2 style="margin:5px 0">Hai, pemandu! 💙</h2>
+ <p class="muted">LEO sedia menemani perjalanan anda.</p>
+ <div class="panel" style="text-align:left;margin-top:14px;background:#0b1830">
+  <div class="muted" style="font-size:11px">LEO VOICE</div><strong id="carVoiceStatus">Sedia untuk berbual</strong>
+  <div class="carActions">
+   <button style="font-size:16px;min-height:64px" onclick="carSay('Hai! Saya LEO. Selamat memandu. Fokus pada jalan raya, saya temankan perjalanan anda.')">👋 Sapa LEO</button>
+   <button style="font-size:16px;min-height:64px" onclick="voiceInput('carCommand')">🎙 Cuba suara</button>
+  </div>
+ </div>
+ <div class="carActions">
+  <button style="font-size:15px;min-height:66px" onclick="carNavigate()">🧭 Buka navigasi</button>
+  <button style="font-size:15px;min-height:66px" onclick="carMusic()">🎵 Muzik</button>
+  <button style="font-size:15px;min-height:66px" onclick="carSay('Sekarang mod perjalanan LEO aktif. Pandu dengan cermat.')">✨ Status perjalanan</button>
+  <button style="font-size:15px;min-height:66px" onclick="carSay('Untuk keselamatan, sila berhenti di tempat selamat sebelum menaip atau menukar tetapan.')">🛟 Bantuan keselamatan</button>
+ </div>
+ <div class="panel" style="text-align:left;margin-top:12px">
+  <label for="carDestination" class="muted">DESTINASI (isi sebelum mula memandu)</label>
+  <input id="carDestination" placeholder="Contoh: Lapangan Terbang Kota Kinabalu" style="width:100%;margin-top:7px">
+  <button class="primary" style="width:100%;margin-top:9px" onclick="carNavigate()">Buka Apple Maps</button>
+ </div>
+ <input id="carCommand" placeholder="Arahan teks untuk ujian sahaja" style="margin-top:12px;width:100%">
+ <button class="primary" style="width:100%;margin-top:8px" onclick="runCarCommand()">Hantar arahan ujian</button>
+ <p id="carNote" class="note">Bluetooth boleh menghantar audio LEO ke sistem kereta. Paparan pada skrin CarPlay belum tersedia dalam versi web ini. Mikrofon dan arahan suara bergantung pada sokongan Safari/iOS.</p>
+ <p class="note">Utamakan keselamatan. Tetapkan destinasi sebelum bergerak dan jangan sentuh telefon ketika memandu.</p>
+</div></section>
+
+<section id="music" class="hidden"><div class="sectionTitle">LEO Music & Hiburan</div><div class="panel"><h3>🎵 LEO Music</h3><p class="muted">Ruang untuk carian lagu, playlist dan carta trending. Main balik memerlukan penyedia muzik yang mempunyai lesen/API.</p><input id="musicSearch" placeholder="Cari lagu atau artis"><button class="primary" style="margin-top:9px;width:100%" onclick="musicSearch()">Cari lagu</button></div></section>
+
+<section id="smart" class="hidden"><div class="sectionTitle">LEO Smart Home</div><div class="panel"><h3>🏠 Peranti rumah</h3><p class="muted">Integrasi rumah pintar memerlukan hub/peranti serasi dan kebenaran pengguna.</p><div class="tag">Lampu</div><div class="tag">Penyaman udara</div><div class="tag">TV</div><div class="tag">Soket pintar</div></div></section>
+
+<section id="settings" class="hidden"><div class="sectionTitle">Tetapan & privasi</div><div class="panel"><h3>🔐 LEO Privacy & Security</h3><p class="muted">Kebenaran kamera, mikrofon, lokasi dan memori perlu diminta hanya apabila fungsi berkaitan digunakan. Jangan masukkan API key rahsia ke dalam fail web.</p><button class="primary" onclick="clearLocal()">Padam data tempatan</button><p id="privacyStatus" class="muted"></p></div></section>
+</main>
+<nav class="nav">
+<button class="active" data-id="home" onclick="openTab('home')"><span>⌂</span>Utama</button>
+<button data-id="chat" onclick="openTab('chat')"><span>💬</span>Chat</button>
+<button data-id="car" onclick="openTab('car')"><span>🚘</span>Kereta</button>
+<button data-id="music" onclick="openTab('music')"><span>♫</span>Media</button>
+<button data-id="settings" onclick="openTab('settings')"><span>⚙</span>Profil</button>
+</nav>
+</div>
+<script>
+const tabs=['home','chat','vision','translate','secretary','docs','car','music','smart','settings'];
+function openTab(id){tabs.forEach(t=>document.getElementById(t).classList.toggle('hidden',t!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo(0,0)}
+function sendHome(){const x=document.getElementById('homeInput');if(!x.value.trim())return;openTab('chat');document.getElementById('chatInput').value=x.value;x.value='';sendChat()}
+function sendChat(){const x=document.getElementById('chatInput'),m=document.getElementById('messages');if(!x.value.trim())return;const u=document.createElement('div');u.className='msg user';u.textContent=x.value;m.appendChild(u);x.value='';const b=document.createElement('div');b.className='msg bot';b.textContent='Mesej diterima dalam prototaip LEO AI v2.0. Enjin AI sebenar belum disambungkan. Apabila backend AI disediakan, LEO akan menjawab mengikut bahasa yang anda gunakan.';m.appendChild(b);m.scrollTop=m.scrollHeight}
+function voiceInput(target){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){alert('Pengecaman suara tidak disokong oleh pelayar ini.');return}const r=new Speech();r.lang='ms-MY';r.onresult=e=>{document.getElementById(target).value=e.results[0][0].transcript;if(target==='homeInput')sendHome();if(target==='carCommand')carSay('Arahan diterima: '+e.results[0][0].transcript)};r.onerror=()=>alert('Mikrofon tidak dapat digunakan. Semak kebenaran pelayar.');r.start()}
+function carSay(t){const el=document.getElementById('carCommand');if(el)el.value=t;if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);u.lang='ms-MY';speechSynthesis.speak(u)}}
+function carNavigate(){
+ const q=document.getElementById('carDestination').value.trim();
+ if(!q){document.getElementById('carNote').textContent='Masukkan destinasi sebelum memulakan perjalanan.';return}
+ const url='https://maps.apple.com/?daddr='+encodeURIComponent(q)+'&dirflg=d';
+ window.open(url,'_blank');
+}
+function carMusic(){
+ carSay('Membuka carian muzik. Pilih muzik sebelum memandu.');
+ window.open('https://music.youtube.com/','_blank');
+}
+function runCarCommand(){
+ const x=document.getElementById('carCommand'),v=x.value.trim().toLowerCase();
+ if(!v)return;
+ if(v.includes('navigasi')||v.includes('arah')||v.includes('jalan')){carSay('Sila tetapkan destinasi dahulu.');return}
+ if(v.includes('muzik')||v.includes('lagu')){carMusic();return}
+ if(v.includes('hai')||v.includes('hello')||v.includes('sapa')){carSay('Hai! Saya LEO. Apa yang boleh saya bantu?');return}
+ carSay('Arahan diterima. Enjin AI dan pengecaman arahan penuh belum disambungkan dalam prototaip ini.');
+}
+function previewImage(e){const f=e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.classList.remove('hidden');document.getElementById('visionNote').textContent='Imej dipilih. Analisis AI belum disambungkan.'}
+function addTask(){const t=document.getElementById('taskText'),d=document.getElementById('taskDate'),list=document.getElementById('tasks');if(!t.value.trim())return;const arr=JSON.parse(localStorage.getItem('leo_tasks')||'[]');arr.push({text:t.value,date:d.value});localStorage.setItem('leo_tasks',JSON.stringify(arr));
+function getPrayerLocation(){
+ const el=document.getElementById('prayerLocation');
+ if(!navigator.geolocation){el.textContent='GPS tidak disokong';return}
+ el.textContent='Mengesan lokasi...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   el.textContent=lat.toFixed(3)+', '+lon.toFixed(3);
+   document.getElementById('prayerDate').textContent='Lokasi GPS diperoleh · Jadual rasmi belum disambungkan';
+ },()=>{el.textContent='Lokasi tidak dibenarkan';document.getElementById('prayerDate').textContent='Anda boleh memilih lokasi secara manual selepas integrasi jadual.'},{enableHighAccuracy:true,timeout:12000});
+}
+let qiblaBearing=null,qiblaDeviceHeading=null,qiblaOrientationStarted=false;
+async function getQibla(){
+ const out=document.getElementById('qiblaHomeStatus');
+ if(!navigator.geolocation){out.textContent='GPS tidak disokong oleh pelayar.';return}
+ // iOS Safari requires orientation permission to be requested from a user gesture.
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission==='granted')startQiblaOrientation();
+   else out.textContent='Akses kompas tidak dibenarkan. Bearing GPS masih boleh dikira.';
+  } else if(typeof DeviceOrientationEvent!=='undefined') startQiblaOrientation();
+  else out.textContent='Sensor kompas tidak disokong. Bearing GPS masih boleh dikira.';
+ }catch(e){out.textContent='Kompas tidak dapat diaktifkan. Cuba benarkan akses sensor dalam Safari.'}
+ out.textContent='Meminta lokasi GPS...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude*Math.PI/180,lon=pos.coords.longitude*Math.PI/180;
+  const kaLat=21.4225*Math.PI/180,kaLon=39.8262*Math.PI/180,dLon=kaLon-lon;
+  const y=Math.sin(dLon),x=Math.cos(lat)*Math.tan(kaLat)-Math.sin(lat)*Math.cos(dLon);
+  qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  document.getElementById('qiblaDegrees').textContent=qiblaBearing.toFixed(1)+'°';
+  updateQiblaNeedle();
+  out.textContent='Bearing kiblat dikira daripada lokasi GPS. '+(qiblaOrientationStarted?'Kompas aktif. Pusing telefon perlahan-lahan.':'Sensor arah belum aktif; penunjuk menunjukkan bearing dari utara. Cuba Safari pada peranti yang menyokong kompas.');
+ },()=>{out.textContent='Lokasi tidak diperoleh. Benarkan akses lokasi untuk mengira bearing kiblat.'},{enableHighAccuracy:true,timeout:12000});
+}
+function startQiblaOrientation(){
+ if(qiblaOrientationStarted)return;
+ qiblaOrientationStarted=true;
+ window.addEventListener('deviceorientation',e=>{
+  let heading=null;
+  if(typeof e.webkitCompassHeading==='number') heading=e.webkitCompassHeading;
+  else if(e.alpha!==null && e.absolute) heading=(360-e.alpha)%360;
+  if(heading!==null){qiblaDeviceHeading=heading;document.getElementById('qiblaHeading').textContent=Math.round(heading)+'°';updateQiblaNeedle()}
+ },true);
+}
+function updateQiblaNeedle(){
+ if(qiblaBearing===null)return;
+ const relative=qiblaDeviceHeading===null?qiblaBearing:(qiblaBearing-qiblaDeviceHeading+360)%360;
+ document.getElementById('qiblaNeedle').style.transform='rotate('+relative+'deg)';
+}
+
+renderTasks();t.value='';d.value=''}
+function renderTasks(){const arr=JSON.parse(localStorage.getItem('leo_tasks')||'[]'),list=document.getElementById('tasks');list.innerHTML='';if(!arr.length){list.textContent='Belum ada tugasan disimpan.';return}arr.forEach((a,i)=>{const p=document.createElement('p');p.textContent=(a.date?new Date(a.date).toLocaleString()+' · ':'')+a.text;list.appendChild(p)})}
+function musicSearch(){const q=document.getElementById('musicSearch').value.trim();if(q)window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank')}
+function clearLocal(){localStorage.removeItem('leo_tasks');
+function getPrayerLocation(){
+ const el=document.getElementById('prayerLocation');
+ if(!navigator.geolocation){el.textContent='GPS tidak disokong';return}
+ el.textContent='Mengesan lokasi...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   el.textContent=lat.toFixed(3)+', '+lon.toFixed(3);
+   document.getElementById('prayerDate').textContent='Lokasi GPS diperoleh · Jadual rasmi belum disambungkan';
+ },()=>{el.textContent='Lokasi tidak dibenarkan';document.getElementById('prayerDate').textContent='Anda boleh memilih lokasi secara manual selepas integrasi jadual.'},{enableHighAccuracy:true,timeout:12000});
+}
+let qiblaBearing=null,qiblaDeviceHeading=null,qiblaOrientationStarted=false;
+async function getQibla(){
+ const out=document.getElementById('qiblaHomeStatus');
+ if(!navigator.geolocation){out.textContent='GPS tidak disokong oleh pelayar.';return}
+ // iOS Safari requires orientation permission to be requested from a user gesture.
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission==='granted')startQiblaOrientation();
+   else out.textContent='Akses kompas tidak dibenarkan. Bearing GPS masih boleh dikira.';
+  } else if(typeof DeviceOrientationEvent!=='undefined') startQiblaOrientation();
+  else out.textContent='Sensor kompas tidak disokong. Bearing GPS masih boleh dikira.';
+ }catch(e){out.textContent='Kompas tidak dapat diaktifkan. Cuba benarkan akses sensor dalam Safari.'}
+ out.textContent='Meminta lokasi GPS...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude*Math.PI/180,lon=pos.coords.longitude*Math.PI/180;
+  const kaLat=21.4225*Math.PI/180,kaLon=39.8262*Math.PI/180,dLon=kaLon-lon;
+  const y=Math.sin(dLon),x=Math.cos(lat)*Math.tan(kaLat)-Math.sin(lat)*Math.cos(dLon);
+  qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  document.getElementById('qiblaDegrees').textContent=qiblaBearing.toFixed(1)+'°';
+  updateQiblaNeedle();
+  out.textContent='Bearing kiblat dikira daripada lokasi GPS. '+(qiblaOrientationStarted?'Kompas aktif. Pusing telefon perlahan-lahan.':'Sensor arah belum aktif; penunjuk menunjukkan bearing dari utara. Cuba Safari pada peranti yang menyokong kompas.');
+ },()=>{out.textContent='Lokasi tidak diperoleh. Benarkan akses lokasi untuk mengira bearing kiblat.'},{enableHighAccuracy:true,timeout:12000});
+}
+function startQiblaOrientation(){
+ if(qiblaOrientationStarted)return;
+ qiblaOrientationStarted=true;
+ window.addEventListener('deviceorientation',e=>{
+  let heading=null;
+  if(typeof e.webkitCompassHeading==='number') heading=e.webkitCompassHeading;
+  else if(e.alpha!==null && e.absolute) heading=(360-e.alpha)%360;
+  if(heading!==null){qiblaDeviceHeading=heading;document.getElementById('qiblaHeading').textContent=Math.round(heading)+'°';updateQiblaNeedle()}
+ },true);
+}
+function updateQiblaNeedle(){
+ if(qiblaBearing===null)return;
+ const relative=qiblaDeviceHeading===null?qiblaBearing:(qiblaBearing-qiblaDeviceHeading+360)%360;
+ document.getElementById('qiblaNeedle').style.transform='rotate('+relative+'deg)';
+}
+
+renderTasks();document.getElementById('privacyStatus').textContent='Data tugasan tempatan dipadam.'}
+
+function getPrayerLocation(){
+ const el=document.getElementById('prayerLocation');
+ if(!navigator.geolocation){el.textContent='GPS tidak disokong';return}
+ el.textContent='Mengesan lokasi...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   el.textContent=lat.toFixed(3)+', '+lon.toFixed(3);
+   document.getElementById('prayerDate').textContent='Lokasi GPS diperoleh · Jadual rasmi belum disambungkan';
+ },()=>{el.textContent='Lokasi tidak dibenarkan';document.getElementById('prayerDate').textContent='Anda boleh memilih lokasi secara manual selepas integrasi jadual.'},{enableHighAccuracy:true,timeout:12000});
+}
+let qiblaBearing=null,qiblaDeviceHeading=null,qiblaOrientationStarted=false;
+async function getQibla(){
+ const out=document.getElementById('qiblaHomeStatus');
+ if(!navigator.geolocation){out.textContent='GPS tidak disokong oleh pelayar.';return}
+ // iOS Safari requires orientation permission to be requested from a user gesture.
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+   const permission=await DeviceOrientationEvent.requestPermission();
+   if(permission==='granted')startQiblaOrientation();
+   else out.textContent='Akses kompas tidak dibenarkan. Bearing GPS masih boleh dikira.';
+  } else if(typeof DeviceOrientationEvent!=='undefined') startQiblaOrientation();
+  else out.textContent='Sensor kompas tidak disokong. Bearing GPS masih boleh dikira.';
+ }catch(e){out.textContent='Kompas tidak dapat diaktifkan. Cuba benarkan akses sensor dalam Safari.'}
+ out.textContent='Meminta lokasi GPS...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude*Math.PI/180,lon=pos.coords.longitude*Math.PI/180;
+  const kaLat=21.4225*Math.PI/180,kaLon=39.8262*Math.PI/180,dLon=kaLon-lon;
+  const y=Math.sin(dLon),x=Math.cos(lat)*Math.tan(kaLat)-Math.sin(lat)*Math.cos(dLon);
+  qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  document.getElementById('qiblaDegrees').textContent=qiblaBearing.toFixed(1)+'°';
+  updateQiblaNeedle();
+  out.textContent='Bearing kiblat dikira daripada lokasi GPS. '+(qiblaOrientationStarted?'Kompas aktif. Pusing telefon perlahan-lahan.':'Sensor arah belum aktif; penunjuk menunjukkan bearing dari utara. Cuba Safari pada peranti yang menyokong kompas.');
+ },()=>{out.textContent='Lokasi tidak diperoleh. Benarkan akses lokasi untuk mengira bearing kiblat.'},{enableHighAccuracy:true,timeout:12000});
+}
+function startQiblaOrientation(){
+ if(qiblaOrientationStarted)return;
+ qiblaOrientationStarted=true;
+ window.addEventListener('deviceorientation',e=>{
+  let heading=null;
+  if(typeof e.webkitCompassHeading==='number') heading=e.webkitCompassHeading;
+  else if(e.alpha!==null && e.absolute) heading=(360-e.alpha)%360;
+  if(heading!==null){qiblaDeviceHeading=heading;document.getElementById('qiblaHeading').textContent=Math.round(heading)+'°';updateQiblaNeedle()}
+ },true);
+}
+function updateQiblaNeedle(){
+ if(qiblaBearing===null)return;
+ const relative=qiblaDeviceHeading===null?qiblaBearing:(qiblaBearing-qiblaDeviceHeading+360)%360;
+ document.getElementById('qiblaNeedle').style.transform='rotate('+relative+'deg)';
+}
+
+renderTasks();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
