@@ -97,7 +97,48 @@ main{flex:1;padding:13px 0 12px}.hero{display:grid;grid-template-columns: minmax
 const tabs=['home','chat','vision','translate','secretary','docs','car','music','smart','settings'];
 function openTab(id){tabs.forEach(t=>document.getElementById(t).classList.toggle('hidden',t!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo(0,0)}
 function sendHome(){const x=document.getElementById('homeInput');if(!x.value.trim())return;openTab('chat');document.getElementById('chatInput').value=x.value;x.value='';sendChat()}
-function sendChat(){const x=document.getElementById('chatInput'),m=document.getElementById('messages');if(!x.value.trim())return;const u=document.createElement('div');u.className='msg user';u.textContent=x.value;m.appendChild(u);x.value='';const b=document.createElement('div');b.className='msg bot';b.textContent='Mesej diterima dalam prototaip LEO AI v2.0. Enjin AI sebenar belum disambungkan. Apabila backend AI disediakan, LEO akan menjawab mengikut bahasa yang anda gunakan.';m.appendChild(b);m.scrollTop=m.scrollHeight}
+const leoChatHistory=[];
+let leoChatBusy=false;
+function leoAddBubble(role,text){
+ const m=document.getElementById('messages');
+ const b=document.createElement('div');
+ b.className='msg '+(role==='user'?'user':'bot');
+ b.textContent=text;
+ m.appendChild(b);
+ m.scrollTop=m.scrollHeight;
+ return b;
+}
+async function sendChat(){
+ const x=document.getElementById('chatInput'),text=x.value.trim();
+ if(!text||leoChatBusy)return;
+ x.value='';
+ leoAddBubble('user',text);
+ leoChatHistory.push({role:'user',content:text});
+ const pending=leoAddBubble('bot','LEO sedang berfikir…');
+ leoChatBusy=true;
+ const sendButton=document.querySelector('#chat button.primary');
+ if(sendButton)sendButton.disabled=true;
+ try{
+  const response=await fetch('/.netlify/functions/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:leoChatHistory.slice(-20)})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Sambungan AI tidak berjaya. Cuba lagi sebentar.');
+  if(!data.reply)throw new Error('LEO belum menerima jawapan. Cuba hantar semula.');
+  pending.textContent=data.reply;
+  leoChatHistory.push({role:'assistant',content:data.reply});
+ }catch(err){
+  pending.textContent='Maaf, LEO belum dapat disambungkan: '+(err.message||'Ralat rangkaian.');
+  leoChatHistory.pop();
+ }finally{
+  leoChatBusy=false;
+  if(sendButton)sendButton.disabled=false;
+  mScrollChat();
+ }
+}
+function mScrollChat(){const m=document.getElementById('messages');if(m)m.scrollTop=m.scrollHeight}
 function voiceInput(target){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){alert('Pengecaman suara tidak disokong oleh pelayar ini.');return}const r=new Speech();r.lang='ms-MY';r.onresult=e=>{document.getElementById(target).value=e.results[0][0].transcript;if(target==='homeInput')sendHome();if(target==='carCommand')carSay('Arahan diterima: '+e.results[0][0].transcript)};r.onerror=()=>alert('Mikrofon tidak dapat digunakan. Semak kebenaran pelayar.');r.start()}
 function carSay(t){const el=document.getElementById('carCommand');if(el)el.value=t;if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);u.lang='ms-MY';speechSynthesis.speak(u)}}
 function previewImage(e){const f=e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.classList.remove('hidden');document.getElementById('visionNote').textContent='Imej dipilih. Analisis AI belum disambungkan.'}
