@@ -111,6 +111,11 @@ video{max-width:100%;height:auto}
 @supports(padding:max(0px)){
  .app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 }
+
+#leoMini3DStage{position:relative;z-index:2;width:min(100%,290px);height:285px;margin:8px auto 0;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 60%,#213b69aa,transparent 68%);touch-action:pan-y}
+#leoMini3DStage canvas{display:block;width:100%;height:100%;outline:none}
+#leoLivingAvatar{display:none!important}
+@media(max-width:390px){#leoMini3DStage{height:255px;width:250px}}
 </style>
 </head>
 <body>
@@ -686,6 +691,7 @@ video{max-width:100%;height:auto}
   <div class="living-avatar-wrap" id="leoLivingAvatarWrap">
    <div class="living-aura"></div><div class="living-sparkle">✧</div>
    <img id="leoLivingAvatar" src="./leo-character.png" alt="Watak LEO dalam ruang maya">
+   <div id="leoMini3DStage" aria-label="LEO Mini 3D bergerak" role="img"></div>
    <div class="living-heart" id="leoLivingHeart">♥</div>
   </div>
   <div class="living-name">LEO <span>AI COMPANION</span></div>
@@ -2995,4 +3001,6 @@ window.addEventListener('pagehide',(event)=>{
 });
 
 </script>
+
+<script type="module" src="./leo-mini-3d.js"></script>
 </body></html>
